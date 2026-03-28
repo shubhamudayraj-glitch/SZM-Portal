@@ -6,132 +6,252 @@
 <title>Shadowfax — SZM RCA Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
+/* ── SHADOWFAX BRAND COLORS ──
+   Teal:        #007B6E  (primary)
+   Teal light:  #00A693
+   Yellow-green:#C8D400  (accent)
+   White:       #FFFFFF
+   Light bg:    #F5F6F2
+   Border:      #E2E4DC
+   Text:        #1A1A1A
+   Muted:       #6B7280
+   Good:        #007B6E  (teal)
+   Warn:        #C8D400  (yellow-green)
+   Danger:      #E53935  (red)
+*/
+:root {
+  --teal:      #007B6E;
+  --teal-l:    #00A693;
+  --teal-dim:  rgba(0,123,110,.08);
+  --teal-bdr:  rgba(0,123,110,.2);
+  --yellow:    #C8D400;
+  --yellow-dim:rgba(200,212,0,.1);
+  --yellow-bdr:rgba(200,212,0,.3);
+  --red:       #E53935;
+  --red-dim:   rgba(229,57,53,.08);
+  --red-bdr:   rgba(229,57,53,.2);
+  --bg:        #F5F6F2;
+  --white:     #FFFFFF;
+  --border:    #E2E4DC;
+  --border2:   #D0D3C8;
+  --text:      #1A1A1A;
+  --muted:     #6B7280;
+  --muted2:    #9CA3AF;
+  --sidebar:   #FFFFFF;
+  --card:      #FFFFFF;
+  --card2:     #F9FAF7;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; }
-body { font-family: 'DM Sans', sans-serif; background: #0D0D0D; color: #F0F0F0; display: flex; flex-direction: column; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
 
 /* ── NAV ── */
-.topnav { height: 56px; background: #111; border-bottom: 1px solid #222; display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 0; flex-shrink: 0; }
-.nav-brand { display: flex; align-items: center; height: 100%; padding: 0 20px; border-right: 1px solid #222; width: 260px; flex-shrink: 0; gap: 10px; }
-.logo-box { width: 32px; height: 32px; background: #FF6B00; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0; }
-.logo-text { font-size: 15px; font-weight: 700; }
-.logo-text span { color: #FF6B00; }
-.nav-center { font-size: 13px; color: #666; }
-.nav-right { display: flex; align-items: center; gap: 10px; }
-.ldot { width: 7px; height: 7px; border-radius: 50%; background: #444; flex-shrink: 0; }
-.ldot.on { background: #22C55E; animation: blink 2s infinite; }
-.ldot.err { background: #EF4444; }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
-#stxt { font-size: 11px; color: #666; font-family: 'DM Mono', monospace; }
-#ndate { font-size: 11px; color: #444; font-family: 'DM Mono', monospace; }
+.topnav {
+  height: 58px; background: var(--teal);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px 0 0; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.nav-brand {
+  display: flex; align-items: center; height: 100%;
+  padding: 0 20px; width: 268px; flex-shrink: 0; gap: 10px;
+  border-right: 1px solid rgba(255,255,255,.15);
+}
+.sfx-logo-mark {
+  display: flex; align-items: center; gap: 8px;
+}
+/* Shadowfax arrow icon SVG inline */
+.sfx-icon { width: 28px; height: 28px; flex-shrink: 0; }
+.sfx-wordmark { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: .5px; }
+.sfx-tagline  { font-size: 9px; color: rgba(255,255,255,.7); letter-spacing: .03em; margin-top: 1px; }
+.nav-center { font-size: 13px; color: rgba(255,255,255,.8); font-weight: 500; }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.ldot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.3); flex-shrink: 0; }
+.ldot.on  { background: var(--yellow); animation: blink 2s infinite; }
+.ldot.err { background: #ff7070; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+#stxt  { font-size: 11px; color: rgba(255,255,255,.7); font-family: 'DM Mono', monospace; }
+#ndate { font-size: 11px; color: rgba(255,255,255,.5); font-family: 'DM Mono', monospace; }
+
+/* Date filter bar */
+.date-bar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 8px 20px; display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0; font-size: 12px; color: var(--muted);
+}
+.date-bar label { font-weight: 600; color: var(--text); font-size: 12px; }
+.date-input {
+  border: 1px solid var(--border2); border-radius: 6px;
+  padding: 5px 10px; font-size: 12px; font-family: 'DM Mono', monospace;
+  color: var(--text); background: var(--bg); outline: none;
+  cursor: pointer;
+}
+.date-input:focus { border-color: var(--teal); }
+.date-btns { display: flex; gap: 4px; }
+.dbtn {
+  padding: 4px 10px; border-radius: 100px; font-size: 11px; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--border2); background: transparent;
+  color: var(--muted); transition: all .15s; font-family: 'DM Sans', sans-serif;
+}
+.dbtn:hover  { border-color: var(--teal); color: var(--teal); }
+.dbtn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.date-info { margin-left: auto; font-size: 11px; color: var(--muted2); font-family: 'DM Mono', monospace; }
 
 /* ── LAYOUT ── */
 .layout { display: flex; flex: 1; overflow: hidden; }
 
 /* ── SIDEBAR ── */
-.sidebar { width: 260px; background: #111; border-right: 1px solid #222; display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden; }
-.sb-head { padding: 14px; border-bottom: 1px solid #222; flex-shrink: 0; }
-.sb-lbl { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: #444; font-family: 'DM Mono', monospace; margin-bottom: 8px; }
-.sb-search { width: 100%; background: #181818; border: 1px solid #2A2A2A; border-radius: 6px; color: #F0F0F0; font-family: 'DM Mono', monospace; font-size: 11px; padding: 7px 10px; outline: none; }
-.sb-search:focus { border-color: #FF6B00; }
-.sb-search::placeholder { color: #444; }
+.sidebar {
+  width: 268px; background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden;
+}
+.sb-head { padding: 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.sb-lbl { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted2); font-family: 'DM Mono', monospace; margin-bottom: 8px; }
+
+/* Overview / SZM tab buttons */
+.sb-tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+.sb-tab {
+  flex: 1; padding: 6px 0; border-radius: 6px; font-size: 11px; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--border); background: transparent;
+  color: var(--muted); text-align: center; transition: all .15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.sb-tab:hover { border-color: var(--teal); color: var(--teal); }
+.sb-tab.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+.sb-search {
+  width: 100%; background: var(--bg); border: 1px solid var(--border2);
+  border-radius: 6px; color: var(--text); font-family: 'DM Mono', monospace;
+  font-size: 11px; padding: 7px 10px; outline: none;
+}
+.sb-search:focus { border-color: var(--teal); }
+.sb-search::placeholder { color: var(--muted2); }
+
 .szm-list { overflow-y: auto; flex: 1; padding: 6px; }
 .szm-list::-webkit-scrollbar { width: 3px; }
-.szm-list::-webkit-scrollbar-thumb { background: #2A2A2A; }
-.szm-item { padding: 10px 12px; border-radius: 8px; cursor: pointer; margin-bottom: 2px; border: 1px solid transparent; transition: all .15s; }
-.szm-item:hover { background: #181818; border-color: #2A2A2A; }
-.szm-item.active { background: rgba(255,107,0,.1); border-color: #FF6B00; }
+.szm-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+.szm-item {
+  padding: 10px 12px; border-radius: 8px; cursor: pointer;
+  margin-bottom: 2px; border: 1px solid transparent; transition: all .15s;
+}
+.szm-item:hover { background: var(--bg); border-color: var(--border); }
+.szm-item.active { background: var(--teal-dim); border-color: var(--teal); }
 .szm-row1 { display: flex; align-items: center; gap: 6px; }
-.szm-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
-.szm-item.active .szm-name { color: #FF8C33; }
+.szm-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; color: var(--text); }
+.szm-item.active .szm-name { color: var(--teal); }
 .szm-badge { font-size: 10px; font-weight: 700; font-family: 'DM Mono', monospace; padding: 2px 7px; border-radius: 100px; flex-shrink: 0; }
-.szm-meta { font-size: 10px; color: #555; font-family: 'DM Mono', monospace; margin-top: 3px; }
+.szm-meta { font-size: 10px; color: var(--muted2); font-family: 'DM Mono', monospace; margin-top: 3px; }
 
 /* ── MAIN ── */
 .main { flex: 1; overflow-y: auto; padding: 20px 24px 40px; }
 .main::-webkit-scrollbar { width: 4px; }
-.main::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 4px; }
+.main::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
 
 /* ── EMPTY ── */
 .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 14px; }
-.empty-icon { width: 60px; height: 60px; border-radius: 14px; background: rgba(255,107,0,.1); border: 1px solid rgba(255,107,0,.25); display: flex; align-items: center; justify-content: center; font-size: 26px; }
-.empty-title { font-size: 15px; font-weight: 600; color: #777; }
-.empty-sub { font-size: 12px; color: #444; text-align: center; max-width: 240px; line-height: 1.6; }
+.empty-icon { width: 60px; height: 60px; border-radius: 14px; background: var(--teal-dim); border: 1px solid var(--teal-bdr); display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.empty-title { font-size: 15px; font-weight: 600; color: var(--muted); }
+.empty-sub { font-size: 12px; color: var(--muted2); text-align: center; max-width: 240px; line-height: 1.6; }
+
+/* ── SECTION LABEL ── */
+.sec { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted2); font-family: 'DM Mono', monospace; margin: 22px 0 12px; display: flex; align-items: center; gap: 10px; }
+.sec::after { content:''; flex:1; height:1px; background: var(--border); }
 
 /* ── SZM HEADER ── */
 .szm-hdr { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; gap: 16px; flex-wrap: wrap; }
-.szm-tag-lbl { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: #FF6B00; font-family: 'DM Mono', monospace; margin-bottom: 4px; }
-.szm-big-name { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
-.szm-email { font-size: 11px; color: #555; font-family: 'DM Mono', monospace; margin-top: 2px; }
+.szm-tag-lbl { font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--teal); font-family: 'DM Mono', monospace; margin-bottom: 4px; }
+.szm-big-name { font-size: 22px; font-weight: 700; letter-spacing: -.3px; color: var(--text); }
+.szm-email { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; margin-top: 2px; }
 .szm-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .pill { padding: 5px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; font-family: 'DM Mono', monospace; display: inline-flex; align-items: center; gap: 4px; }
-.pill-o { background: rgba(255,107,0,.12); color: #FF8C33; border: 1px solid rgba(255,107,0,.3); }
-.pill-g { background: rgba(34,197,94,.12); color: #22C55E; border: 1px solid rgba(34,197,94,.3); }
-.pill-d { background: rgba(239,68,68,.12); color: #EF4444; border: 1px solid rgba(239,68,68,.3); }
-
-/* ── SECTION LABEL ── */
-.sec { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #444; font-family: 'DM Mono', monospace; margin: 22px 0 12px; display: flex; align-items: center; gap: 10px; }
-.sec::after { content:''; flex:1; height:1px; background: #1E1E1E; }
+.pill-t { background: var(--teal-dim);   color: var(--teal);  border: 1px solid var(--teal-bdr); }
+.pill-y { background: var(--yellow-dim); color: #6B7000;      border: 1px solid var(--yellow-bdr); }
+.pill-g { background: rgba(0,123,110,.1);color: var(--teal);  border: 1px solid var(--teal-bdr); }
+.pill-d { background: var(--red-dim);    color: var(--red);   border: 1px solid var(--red-bdr); }
 
 /* ── KPI TILES ── */
-.kpi-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px,1fr)); gap: 10px; }
-.kpi-tile { background: #181818; border: 1px solid #222; border-radius: 10px; padding: 14px 16px 12px; position: relative; overflow: hidden; transition: transform .15s; }
-.kpi-tile:hover { transform: translateY(-1px); }
-.kpi-tile::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background: #333; }
-.kpi-tile.tg::after { background: #22C55E; }
-.kpi-tile.tw::after { background: #F59E0B; }
-.kpi-tile.td::after { background: #EF4444; }
-.kpi-tile.to::after { background: #FF6B00; }
-.kpi-lbl { font-size: 9px; letter-spacing:.1em; text-transform:uppercase; color:#666; font-family:'DM Mono',monospace; margin-bottom:8px; }
-.kpi-val { font-size: 24px; font-weight:700; letter-spacing:-.5px; line-height:1; margin-bottom:4px; color:#F0F0F0; }
-.kpi-val.vg { color: #22C55E; }
-.kpi-val.vw { color: #F59E0B; }
-.kpi-val.vd { color: #EF4444; }
-.kpi-val.vo { color: #FF8C33; }
-.kpi-sub { font-size:10px; color:#444; font-family:'DM Mono',monospace; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px,1fr)); gap: 10px; }
+.kpi-tile {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px 12px;
+  position: relative; overflow: hidden; transition: transform .15s, box-shadow .15s;
+}
+.kpi-tile:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.07); }
+.kpi-tile::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: var(--border); border-radius: 10px 10px 0 0; }
+.kpi-tile.tg::after { background: var(--teal); }
+.kpi-tile.tw::after { background: var(--yellow); }
+.kpi-tile.td::after { background: var(--red); }
+.kpi-tile.to::after { background: var(--teal-l); }
+.kpi-lbl { font-size: 9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); font-family:'DM Mono',monospace; margin-bottom:8px; margin-top:4px; }
+.kpi-val { font-size: 24px; font-weight:700; letter-spacing:-.5px; line-height:1; margin-bottom:4px; color:var(--text); }
+.kpi-val.vg { color: var(--teal); }
+.kpi-val.vw { color: #7B8000; }
+.kpi-val.vd { color: var(--red); }
+.kpi-val.vo { color: var(--teal-l); }
+.kpi-sub { font-size:10px; color:var(--muted2); font-family:'DM Mono',monospace; }
+
+/* ── OVERVIEW TABLE ── */
+.ov-table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: auto; }
+.ov-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ov-table thead tr { background: var(--card2); border-bottom: 1px solid var(--border); }
+.ov-table th { padding: 10px 14px; text-align: left; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted2); white-space: nowrap; font-weight: 500; cursor: pointer; user-select: none; }
+.ov-table th:hover { color: var(--teal); }
+.ov-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; white-space: nowrap; }
+.ov-table tr:last-child td { border-bottom: none; }
+.ov-table tbody tr { cursor: pointer; transition: background .12s; }
+.ov-table tbody tr:hover { background: var(--teal-dim); }
+.ov-table tbody tr.ov-active { background: var(--teal-dim); }
+.ov-rank { width: 24px; height: 24px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; font-family: 'DM Mono', monospace; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; }
+.bg  { background: rgba(0,123,110,.1);  color: var(--teal); }
+.bw  { background: rgba(200,212,0,.15); color: #6B7000; }
+.bd  { background: var(--red-dim);      color: var(--red); }
+.bn  { background: var(--bg);           color: var(--muted); }
+
+/* Progress bar */
+.bar-bg { background: var(--border); border-radius: 100px; height: 4px; width: 64px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 7px; }
+.bar-fill { height: 100%; border-radius: 100px; }
 
 /* ── HUB CARDS ── */
 .hub-grid { display: flex; flex-direction: column; gap: 8px; }
-.hub-card { background: #181818; border: 1px solid #222; border-radius: 10px; overflow: hidden; }
-.hub-card.hc-red  { border-color: rgba(239,68,68,.5); }
-.hub-card.hc-red2 { border-color: rgba(239,68,68,.25); }
-.hub-card.hc-warn { border-color: rgba(245,158,11,.2); }
+.hub-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+.hub-card.hc-red  { border-color: rgba(229,57,53,.4); }
+.hub-card.hc-red2 { border-color: rgba(229,57,53,.2); }
+.hub-card.hc-warn { border-color: rgba(200,212,0,.4); }
 .hub-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; transition: background .15s; }
-.hub-head:hover { background: #1C1C1C; }
+.hub-head:hover { background: var(--card2); }
 .hub-rank { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace; flex-shrink: 0; }
-.rk-d { background: rgba(239,68,68,.15); color: #EF4444; }
-.rk-w { background: rgba(245,158,11,.15); color: #F59E0B; }
-.rk-g { background: rgba(34,197,94,.12);  color: #22C55E; }
-.hub-name { font-size: 14px; font-weight: 600; flex: 1; }
-.rca-flag { font-size: 9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding: 2px 8px; border-radius:100px; font-family:'DM Mono',monospace; background: rgba(239,68,68,.12); color:#EF4444; border: 1px solid rgba(239,68,68,.25); flex-shrink: 0; }
-.hub-bar-wrap { flex:1; max-width:90px; height:4px; background:#222; border-radius:100px; overflow:hidden; }
+.rk-d { background: var(--red-dim);            color: var(--red); }
+.rk-w { background: rgba(200,212,0,.15);        color: #6B7000; }
+.rk-g { background: rgba(0,123,110,.1);         color: var(--teal); }
+.hub-name { font-size: 14px; font-weight: 600; flex: 1; color: var(--text); }
+.rca-flag { font-size: 9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding: 2px 8px; border-radius:100px; font-family:'DM Mono',monospace; background: var(--red-dim); color:var(--red); border: 1px solid var(--red-bdr); flex-shrink: 0; }
+.hub-bar-wrap { flex:1; max-width:90px; height:4px; background:var(--border); border-radius:100px; overflow:hidden; }
 .hub-bar-fill { height:100%; border-radius:100px; transition: width .5s cubic-bezier(.4,0,.2,1); }
 .hub-pct { font-size:13px; font-weight:700; font-family:'DM Mono',monospace; min-width:50px; text-align:right; flex-shrink:0; }
-.hub-arr { font-size:10px; color:#444; margin-left:2px; transition:transform .2s; flex-shrink:0; }
+.hub-arr { font-size:10px; color:var(--muted2); margin-left:2px; transition:transform .2s; flex-shrink:0; }
 .hub-arr.open { transform: rotate(180deg); }
-
-/* ── HUB DETAIL ── */
-.hub-detail { display:none; padding: 0 16px 14px; border-top:1px solid #1E1E1E; background:#141414; }
+.hub-detail { display:none; padding: 0 16px 14px; border-top:1px solid var(--border); background:var(--card2); }
 .hub-detail.open { display:block; }
 .mg { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:7px; margin-top:10px; }
-.mc { background: #181818; border: 1px solid #1E1E1E; border-radius: 8px; padding: 9px 11px; }
-.mc.bad  { border-color: rgba(239,68,68,.4);  background: rgba(239,68,68,.04); }
-.mc.ok   { border-color: rgba(245,158,11,.3); background: rgba(245,158,11,.03); }
-.mc.good { border-color: rgba(34,197,94,.25); background: rgba(34,197,94,.03); }
-.mc-l { font-size:9px; color:#555; font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:.07em; margin-bottom:5px; }
-.mc-v { font-size:17px; font-weight:700; line-height:1; color:#F0F0F0; }
-.mc.bad  .mc-v { color:#EF4444; }
-.mc.ok   .mc-v { color:#F59E0B; }
-.mc.good .mc-v { color:#22C55E; }
-.mc-bar { height:3px; border-radius:100px; margin-top:5px; background:#222; overflow:hidden; }
+.mc { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+.mc.bad  { border-color: var(--red-bdr);   background: var(--red-dim); }
+.mc.ok   { border-color: var(--yellow-bdr);background: var(--yellow-dim); }
+.mc.good { border-color: var(--teal-bdr);  background: var(--teal-dim); }
+.mc-l { font-size:9px; color:var(--muted2); font-family:'DM Mono',monospace; text-transform:uppercase; letter-spacing:.07em; margin-bottom:5px; }
+.mc-v { font-size:17px; font-weight:700; line-height:1; color:var(--text); }
+.mc.bad  .mc-v { color: var(--red); }
+.mc.ok   .mc-v { color: #6B7000; }
+.mc.good .mc-v { color: var(--teal); }
+.mc-bar { height:3px; border-radius:100px; margin-top:5px; background:var(--border); overflow:hidden; }
 .mc-bar-fill { height:100%; border-radius:100px; }
-
-/* ── RCA BOX ── */
-.rca-box { margin-top:10px; background: rgba(239,68,68,.05); border:1px solid rgba(239,68,68,.18); border-radius:8px; padding:10px 14px; font-size:12px; color:#999; line-height:1.8; }
-.rca-box .rca-title { color:#EF4444; font-weight:600; margin-bottom:4px; font-size:11px; letter-spacing:.05em; text-transform:uppercase; font-family:'DM Mono',monospace; }
+.rca-box { margin-top:10px; background: var(--red-dim); border:1px solid var(--red-bdr); border-radius:8px; padding:10px 14px; font-size:12px; color:var(--muted); line-height:1.8; }
+.rca-title { color:var(--red); font-weight:600; margin-bottom:4px; font-size:11px; letter-spacing:.05em; text-transform:uppercase; font-family:'DM Mono',monospace; }
 
 @keyframes spin { to { transform:rotate(360deg); } }
-.spinner { display:inline-block; width:20px; height:20px; border:2px solid #222; border-top-color:#FF6B00; border-radius:50%; animation:spin .8s linear infinite; }
+.spinner { display:inline-block; width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--teal); border-radius:50%; animation:spin .8s linear infinite; }
 
 @media(max-width:700px) {
   .nav-brand,.sidebar { width:200px; }
@@ -142,10 +262,20 @@ body { font-family: 'DM Sans', sans-serif; background: #0D0D0D; color: #F0F0F0; 
 </head>
 <body>
 
+<!-- NAV -->
 <div class="topnav">
   <div class="nav-brand">
-    <div class="logo-box">SF</div>
-    <div class="logo-text">Shadow<span>fax</span></div>
+    <div class="sfx-logo-mark">
+      <!-- Shadowfax arrow icon -->
+      <svg class="sfx-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="4,8 22,20 4,32" fill="#C8D400"/>
+        <polygon points="18,8 36,20 18,32" fill="rgba(255,255,255,0.55)"/>
+      </svg>
+      <div>
+        <div class="sfx-wordmark">SHADOWFAX</div>
+        <div class="sfx-tagline">Think ahead!</div>
+      </div>
+    </div>
   </div>
   <div class="nav-center">SZM · RCA Dashboard</div>
   <div class="nav-right">
@@ -155,15 +285,32 @@ body { font-family: 'DM Sans', sans-serif; background: #0D0D0D; color: #F0F0F0; 
   </div>
 </div>
 
+<!-- DATE FILTER BAR -->
+<div class="date-bar">
+  <label>Date:</label>
+  <input type="date" class="date-input" id="date-picker" onchange="onDateChange()"/>
+  <div class="date-btns">
+    <button class="dbtn active" id="btn-yday" onclick="setDatePreset('yesterday')">Yesterday</button>
+    <button class="dbtn" id="btn-today" onclick="setDatePreset('today')">Today</button>
+    <button class="dbtn" id="btn-all" onclick="setDatePreset('all')">All</button>
+  </div>
+  <span class="date-info" id="date-info">—</span>
+</div>
+
+<!-- LAYOUT -->
 <div class="layout">
   <div class="sidebar">
     <div class="sb-head">
+      <div class="sb-tabs">
+        <button class="sb-tab active" id="tab-overview" onclick="setTab('overview')">Overview</button>
+        <button class="sb-tab" id="tab-szm" onclick="setTab('szm')">SZM Detail</button>
+      </div>
       <div class="sb-lbl">Zone Managers</div>
-      <input class="sb-search" id="sbsearch" placeholder="Search SZM…" oninput="filterSZMs()"/>
+      <input class="sb-search" id="sbsearch" placeholder="Search SZM…" oninput="renderSidebar()"/>
     </div>
     <div class="szm-list" id="szm-list">
-      <div style="padding:24px;text-align:center;color:#444;font-size:12px;">
-        <div class="spinner" style="margin:0 auto 10px;"></div>Fetching…
+      <div style="padding:24px;text-align:center;color:var(--muted2);font-size:12px;">
+        <div class="spinner" style="margin:0 auto 10px;"></div>Fetching data…
       </div>
     </div>
   </div>
@@ -171,8 +318,8 @@ body { font-family: 'DM Sans', sans-serif; background: #0D0D0D; color: #F0F0F0; 
   <div class="main" id="main">
     <div class="empty-state">
       <div class="empty-icon">📦</div>
-      <div class="empty-title">Select a Zone Manager</div>
-      <div class="empty-sub">Click any SZM on the left to view hub performance and RCA insights.</div>
+      <div class="empty-title">Loading dashboard…</div>
+      <div class="empty-sub">Fetching data from Google Sheets.</div>
     </div>
   </div>
 </div>
@@ -180,240 +327,451 @@ body { font-family: 'DM Sans', sans-serif; background: #0D0D0D; color: #F0F0F0; 
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbzh_kgGXj6ugs68v8Sggzo_LYFH3zFzsk2obZPeCAuXr-2R_qtXHa5Z8FldNhuLIG8fzw/exec';
 
-// ── EXACT column names from sheet (verified from sample data) ─────────────
-const H = {  // Hub-level metrics (one row per hub)
-  SZM_MAIL : 'SZM Mail',
-  STATE    : 'State Head Mail',
-  POD      : 'POD head Mail',
-  DATE     : 'Date',
-  HUB      : 'hub',
-  SZM      : 'SZM',
-  ELIGIBLE : 'Eligible Orders for hub',
-  CLEARANCE: 'Clearance% for hub',
-  PENDENCY : 'Pendency for hub',
-  DAU      : 'DAU for hub',
-  FOD      : 'FOD for hub',
-  ADD_DAU  : 'Additional Required DAU for hub',
-  EMA      : 'EMA% for hub',
-  C2_ZA    : 'C2 ZA 1+ for hub',
-  ZA2      : 'ZA 2+ for hub',
-  ZA6      : 'ZA 6+ for hub',
-  LCR      : 'LCR Rider for hub',
+let H = {
+  SZM_MAIL:'SZM Mail', STATE:'State Head Mail', POD:'POD head Mail',
+  DATE:'Date', HUB:'hub', SZM:'SZM',
+  ELIGIBLE:'Eligible Orders for hub', CLEARANCE:'Clearance% for hub',
+  PENDENCY:'Pendency for hub',        DAU:'DAU for hub',
+  FOD:'FOD for hub',                  ADD_DAU:'Additional Required DAU for hub',
+  EMA:'EMA% for hub',                 C2_ZA:'C2 ZA 1+ for hub',
+  ZA2:'ZA 2+ for hub',                ZA6:'ZA 6+ for hub',
+  LCR:'LCR Rider for hub',
 };
-
-const S = {  // SZM-level metrics (AOR totals, same value for all hubs of that SZM)
-  ELIGIBLE : 'Eligible Orders for SZM',
-  CLEARANCE: 'Clearance% for SZM',
-  PENDENCY : 'Pendency for SZM',
-  DAU      : 'DAU for SZM',
-  FOD      : 'FOD for SZM',
-  ADD_DAU  : 'Additional Required DAU for SZM',
-  EMA      : 'EMA% for SZM',
-  C2_ZA    : 'C2 ZA 1+ for SZM',
-  ZA2      : 'ZA 2+ for SZM',
-  ZA6      : 'ZA 6+ for SZM',
-  LCR      : 'LCR Rider for SZM',
+let S = {
+  ELIGIBLE:'Eligible Orders for SZM', CLEARANCE:'Clearance% for SZM',
+  PENDENCY:'Pendency for SZM',        DAU:'DAU for SZM',
+  FOD:'FOD for SZM',                  ADD_DAU:'Additional Required DAU for SZM',
+  EMA:'EMA% for SZM',                 C2_ZA:'C2 ZA 1+ for SZM',
+  ZA2:'ZA 2+ for SZM',               ZA6:'ZA 6+ for SZM',
+  LCR:'LCR Rider for SZM',
 };
+// ── Fuzzy column resolver — handles extra spaces, case differences ─────────
+function resolveColumns(keys) {
+  const norm = s => s.toLowerCase().replace(/\s+/g,' ').trim();
+  const best = target => {
+    const t = norm(target);
+    return keys.find(k=>norm(k)===t)
+        || keys.find(k=>norm(k).replace(/\s/g,'')=== t.replace(/\s/g,''))
+        || keys.find(k=>norm(k).includes(t)||t.includes(norm(k)))
+        || target;
+  };
+  H.SZM_MAIL = best('SZM Mail');
+  H.DATE     = best('Date');
+  H.HUB      = best('hub');
+  H.SZM      = best('SZM');
+  H.ELIGIBLE = best('Eligible Orders for hub');
+  H.CLEARANCE= best('Clearance% for hub');
+  H.PENDENCY = best('Pendency for hub');
+  H.DAU      = best('DAU for hub');
+  H.FOD      = best('FOD for hub');
+  H.ADD_DAU  = best('Additional Required DAU for hub');
+  H.EMA      = best('EMA% for hub');
+  H.C2_ZA    = best('C2 ZA 1+ for hub');
+  H.ZA2      = best('ZA 2+ for hub');
+  H.ZA6      = best('ZA 6+ for hub');
+  H.LCR      = best('LCR Rider for hub');
 
-// State
-let allRows = [], szmMap = {}, activeSZM = null;
+  S.ELIGIBLE = best('Eligible Orders for SZM');
+  S.CLEARANCE= best('Clearance% for SZM');
+  S.PENDENCY = best('Pendency for SZM');
+  S.DAU      = best('DAU for SZM');
+  S.FOD      = best('FOD for SZM');
+  S.ADD_DAU  = best('Additional Required DAU for SZM');
+  S.EMA      = best('EMA% for SZM');
+  S.C2_ZA    = best('C2 ZA 1+ for SZM');
+  S.ZA2      = best('ZA 2+ for SZM');
+  S.ZA6      = best('ZA 6+ for SZM');
+  S.LCR      = best('LCR Rider for SZM');
+  console.log('Resolved S.CLEARANCE =>', S.CLEARANCE);
+  console.log('Resolved S.DAU =>', S.DAU);
+  console.log('All S keys =>', Object.values(S));
+}
 
-// ── Value parser — handles "40.00%", 0.4, 40, "—", null ──────────────────
+
+let allRows=[], filteredRows=[], szmMap={}, activeSZM=null, activeTab='overview';
+let selectedDate='yesterday'; // 'yesterday' | 'today' | 'all' | ISO string
+
+// ── Parsers ────────────────────────────────────────────────────────────────
 function parseVal(v) {
-  if (v === null || v === undefined || v === '' || v === false) return null;
-  const s = String(v).trim();
-  if (s === '' || s === '-' || s === '—' || s.toLowerCase() === 'null') return null;
-  // Has % sign → strip and return as-is (already a percentage)
-  if (s.includes('%')) {
-    const f = parseFloat(s.replace(/[%,\s]/g, ''));
-    return isNaN(f) ? null : f;
-  }
-  const f = parseFloat(s.replace(/[,\s]/g, ''));
-  return isNaN(f) ? null : f;
+  if (v===null||v===undefined||v===''||v===false) return null;
+  const s=String(v).trim();
+  if (!s||s==='-'||s==='—'||s.toLowerCase()==='null') return null;
+  if (s.includes('%')) { const f=parseFloat(s.replace(/[%,\s]/g,'')); return isNaN(f)?null:f; }
+  const f=parseFloat(s.replace(/[,\s]/g,'')); return isNaN(f)?null:f;
 }
-
-// For % columns: value may be decimal (0.302) or percent (30.2% / 40.00%)
-// Rule: if parsed value ≤ 1.0, it's a decimal → multiply ×100
 function pct(v) {
-  const f = parseVal(v);
-  if (f === null) return null;
-  return f <= 1.0 ? Math.round(f * 10000) / 100 : Math.round(f * 10) / 10;
+  const f=parseVal(v); if(f===null) return null;
+  return f<=1.0 ? Math.round(f*10000)/100 : Math.round(f*10)/10;
 }
-
 function num(v) { return parseVal(v); }
+function fmtPct(v) { const f=pct(v); return f===null?'—':f.toFixed(1)+'%'; }
+function fmtNum(v) { const f=num(v); return f===null?'—':f.toLocaleString('en-IN'); }
 
-function fmtPct(v) { const f = pct(v);  return f === null ? '—' : f.toFixed(1) + '%'; }
-function fmtNum(v) { const f = num(v);  return f === null ? '—' : f.toLocaleString('en-IN'); }
-
-// ── Color helpers ─────────────────────────────────────────────────────────
-function clrPct(v)  { const f=pct(v); return f===null?'#888':f>=75?'#22C55E':f>=50?'#F59E0B':'#EF4444'; }
+// ── Color helpers (Shadowfax palette) ─────────────────────────────────────
+const C_TEAL='#007B6E', C_YELLOW='#7B8000', C_RED='#E53935', C_MUTED='#9CA3AF';
+function clrPct(v)  { const f=pct(v); return f===null?C_MUTED:f>=75?C_TEAL:f>=50?C_YELLOW:C_RED; }
 function tilePct(v) { const f=pct(v); return f===null?'':f>=75?'tg':f>=50?'tw':'td'; }
 function kvPct(v)   { const f=pct(v); return f===null?'':f>=75?'vg':f>=50?'vw':'vd'; }
+function tileNum(v,g,w) { const f=num(v); if(f===null)return ''; return f<=g?'tg':f<=w?'tw':'td'; }
+function kvNum(v,g,w)   { const f=num(v); if(f===null)return ''; return f<=g?'vg':f<=w?'vw':'vd'; }
+function badgeCls(v,g,w){ const f=pct(v); if(f===null)return 'bn'; return f>=g?'bg':f>=w?'bw':'bd'; }
 
-function tileNum(v, goodBelow, warnBelow) {
-  const f = num(v);
-  if (f===null) return '';
-  if (f <= goodBelow) return 'tg';
-  if (f <= warnBelow) return 'tw';
-  return 'td';
-}
-function kvNum(v, goodBelow, warnBelow) {
-  const f = num(v);
-  if (f===null) return '';
-  if (f <= goodBelow) return 'vg';
-  if (f <= warnBelow) return 'vw';
-  return 'vd';
-}
-
-// Hub score for ranking (higher = worse)
-function hubScore(row) {
-  const clr = pct(row[H.CLEARANCE]) ?? 50;
-  const za6 = num(row[H.ZA6])       ?? 0;
-  const c2  = num(row[H.C2_ZA])     ?? 0;
-  const lcr = num(row[H.LCR])       ?? 0;
-  const pen = num(row[H.PENDENCY])  ?? 0;
-  return (100 - clr) * 0.5 + Math.min(za6*5,20) + Math.min(c2*5,15) + Math.min(lcr*3,10) + Math.min(pen*0.01,5);
+// ── Date parsing ──────────────────────────────────────────────────────────
+// Date column format: "20 Mar, 2026" or ISO
+function parseRowDate(row) {
+  const raw = String(row[H.DATE]||'').trim();
+  if (!raw) return null;
+  // Try "20 Mar, 2026"
+  const m = raw.match(/(\d{1,2})\s+(\w+),?\s+(\d{4})/);
+  if (m) {
+    const months={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+    const mo = months[m[2]]; if(mo===undefined) return null;
+    return new Date(parseInt(m[3]), mo, parseInt(m[1]));
+  }
+  // Try ISO
+  const d = new Date(raw); return isNaN(d)?null:d;
 }
 
-// ── Build SZM map ─────────────────────────────────────────────────────────
+function toDateStr(d) { return d.toISOString().slice(0,10); }
+function yesterday() { const d=new Date(); d.setDate(d.getDate()-1); d.setHours(0,0,0,0); return d; }
+function today()     { const d=new Date(); d.setHours(0,0,0,0); return d; }
+
+function getTargetDate() {
+  if (selectedDate==='yesterday') return yesterday();
+  if (selectedDate==='today')     return today();
+  if (selectedDate==='all')       return null;
+  return new Date(selectedDate);
+}
+
+function filterByDate(rows) {
+  const target = getTargetDate();
+  if (!target) return rows;
+  return rows.filter(r => {
+    const d = parseRowDate(r);
+    if (!d) return false;
+    return d.getFullYear()===target.getFullYear() &&
+           d.getMonth()===target.getMonth() &&
+           d.getDate()===target.getDate();
+  });
+}
+
+// ── Init date picker ───────────────────────────────────────────────────────
+function initDatePicker() {
+  const yd = yesterday();
+  document.getElementById('date-picker').value = toDateStr(yd);
+}
+
+function onDateChange() {
+  selectedDate = document.getElementById('date-picker').value;
+  ['btn-yday','btn-today','btn-all'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  applyDateFilter();
+}
+
+function setDatePreset(preset) {
+  selectedDate = preset;
+  ['btn-yday','btn-today','btn-all'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  const map={yesterday:'btn-yday',today:'btn-today',all:'btn-all'};
+  document.getElementById(map[preset]).classList.add('active');
+  if (preset==='yesterday') document.getElementById('date-picker').value=toDateStr(yesterday());
+  else if (preset==='today') document.getElementById('date-picker').value=toDateStr(today());
+  applyDateFilter();
+}
+
+function applyDateFilter() {
+  filteredRows = filterByDate(allRows);
+  szmMap = buildSZMMap(filteredRows);
+  const info = selectedDate==='all'
+    ? `All dates · ${filteredRows.length} rows`
+    : `${filteredRows.length} rows for ${document.getElementById('date-picker').value}`;
+  document.getElementById('date-info').textContent = info;
+  renderSidebar();
+  if (activeTab==='overview') renderOverview();
+  else if (activeSZM && szmMap[activeSZM]) renderMain(szmMap[activeSZM]);
+  else document.getElementById('main').innerHTML = `<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-title">No data for this date</div><div class="empty-sub">Try "Yesterday" or "All" to see available data.</div></div>`;
+}
+
+// ── Tab ────────────────────────────────────────────────────────────────────
+function setTab(tab) {
+  activeTab = tab;
+  document.getElementById('tab-overview').classList.toggle('active', tab==='overview');
+  document.getElementById('tab-szm').classList.toggle('active', tab==='szm');
+  if (tab==='overview') renderOverview();
+  else if (activeSZM && szmMap[activeSZM]) renderMain(szmMap[activeSZM]);
+  else document.getElementById('main').innerHTML = `<div class="empty-state"><div class="empty-icon">📦</div><div class="empty-title">Select a Zone Manager</div><div class="empty-sub">Click any SZM on the left to view hub performance and RCA insights.</div></div>`;
+}
+
+// ── Build SZM map ──────────────────────────────────────────────────────────
 function buildSZMMap(rows) {
-  const map = {};
+  const map={};
   for (const row of rows) {
-    // Try exact match, then fuzzy
-    const szm  = String(row[H.SZM]      || row['SZM']      || '').trim();
-    const mail = String(row[H.SZM_MAIL] || row['SZM Mail'] || '').trim();
+    const szm  = String(row[H.SZM]||'').trim();
+    const mail = String(row[H.SZM_MAIL]||'').trim();
     if (!szm) continue;
-    if (!map[szm]) map[szm] = { name: szm, mail, hubs: [] };
+    if (!map[szm]) map[szm]={name:szm, mail, hubs:[]};
     map[szm].hubs.push(row);
   }
   return map;
 }
 
-// ── Sidebar ───────────────────────────────────────────────────────────────
-function renderSidebar(filter = '') {
-  const list = document.getElementById('szm-list');
-  const szms = Object.values(szmMap)
-    .filter(s => !filter || s.name.toLowerCase().includes(filter.toLowerCase()) || s.mail.toLowerCase().includes(filter.toLowerCase()))
-    .sort((a, b) => a.name.localeCompare(b.name));
+// SZM-level: since SZM values are UNIQUE per SZM (same value repeating),
+// just take the first row's SZM columns (they're all identical for that SZM on that day)
+function szmMetric(szm, col) {
+  // All rows for this SZM have the same SZM-level value — use first non-null
+  for (const row of szm.hubs) {
+    const v = row[col];
+    const f = col.includes('%') ? pct(v) : num(v);
+    if (f !== null) return v; // return raw for consistent parsing later
+  }
+  return null;
+}
+
+// Hub score (higher = worse)
+function hubScore(row) {
+  const clr=pct(row[H.CLEARANCE])??50, za6=num(row[H.ZA6])??0;
+  const c2=num(row[H.C2_ZA])??0,      lcr=num(row[H.LCR])??0;
+  const pen=num(row[H.PENDENCY])??0;
+  return (100-clr)*0.5+Math.min(za6*5,20)+Math.min(c2*5,15)+Math.min(lcr*3,10)+Math.min(pen*0.01,5);
+}
+
+// ── Sidebar ────────────────────────────────────────────────────────────────
+function renderSidebar() {
+  const filter = document.getElementById('sbsearch').value.toLowerCase();
+  const list   = document.getElementById('szm-list');
+  const szms   = Object.values(szmMap)
+    .filter(s=>!filter||s.name.toLowerCase().includes(filter)||s.mail.toLowerCase().includes(filter))
+    .sort((a,b)=>a.name.localeCompare(b.name));
 
   if (!szms.length) {
-    list.innerHTML = `<div style="padding:20px;text-align:center;color:#444;font-size:12px;">No SZMs found</div>`;
+    list.innerHTML=`<div style="padding:20px;text-align:center;color:var(--muted2);font-size:12px;">No SZMs found for this date</div>`;
     return;
   }
 
   list.innerHTML = szms.map(s => {
-    // Use SZM-level clearance from first hub row (it's the AOR total)
-    const szmClrRaw = s.hubs[0]?.[S.CLEARANCE];
-    const szmClr = pct(szmClrRaw);
-    const badHubs = s.hubs.filter(h => (pct(h[H.CLEARANCE]) ?? 100) < 50).length;
-
-    const col = szmClr===null?'#555':szmClr>=75?'#22C55E':szmClr>=50?'#F59E0B':'#EF4444';
-    const bg  = szmClr===null?'rgba(85,85,85,.1)':szmClr>=75?'rgba(34,197,94,.1)':szmClr>=50?'rgba(245,158,11,.1)':'rgba(239,68,68,.1)';
-    const bdr = szmClr===null?'rgba(85,85,85,.25)':szmClr>=75?'rgba(34,197,94,.25)':szmClr>=50?'rgba(245,158,11,.25)':'rgba(239,68,68,.25)';
-    const active = activeSZM === s.name;
-
+    const sClrRaw = szmMetric(s, S.CLEARANCE);
+    const sClr    = pct(sClrRaw);
+    const badHubs = s.hubs.filter(h=>(pct(h[H.CLEARANCE])??100)<50).length;
+    const col = sClr===null?C_MUTED:sClr>=75?C_TEAL:sClr>=50?C_YELLOW:C_RED;
+    const bg  = sClr===null?'rgba(156,163,175,.1)':sClr>=75?'rgba(0,123,110,.1)':sClr>=50?'rgba(200,212,0,.1)':'rgba(229,57,53,.08)';
+    const bdr = sClr===null?'rgba(156,163,175,.25)':sClr>=75?'rgba(0,123,110,.25)':sClr>=50?'rgba(200,212,0,.3)':'rgba(229,57,53,.2)';
+    const active = activeSZM===s.name;
     return `<div class="szm-item${active?' active':''}" onclick="selectSZM('${s.name.replace(/'/g,"\\'")}')">
       <div class="szm-row1">
         <div class="szm-name">${s.name}</div>
-        <span class="szm-badge" style="background:${bg};color:${col};border:1px solid ${bdr}">${szmClr!==null?szmClr.toFixed(1)+'%':'—'}</span>
+        <span class="szm-badge" style="background:${bg};color:${col};border:1px solid ${bdr}">${sClr!==null?sClr.toFixed(1)+'%':'—'}</span>
       </div>
-      <div class="szm-meta">${s.hubs.length} hub${s.hubs.length!==1?'s':''}${badHubs>0?` · <span style="color:#EF4444">${badHubs} critical</span>`:' · all clear'}</div>
+      <div class="szm-meta">${s.hubs.length} hub${s.hubs.length!==1?'s':''}${badHubs>0?` · <span style="color:${C_RED}">${badHubs} critical</span>`:' · all clear'}</div>
     </div>`;
   }).join('');
 }
 
-function filterSZMs() { renderSidebar(document.getElementById('sbsearch').value); }
-function selectSZM(name) { activeSZM = name; renderSidebar(document.getElementById('sbsearch').value); renderMain(szmMap[name]); }
+function selectSZM(name) {
+  activeSZM=name;
+  activeTab='szm';
+  document.getElementById('tab-overview').classList.remove('active');
+  document.getElementById('tab-szm').classList.add('active');
+  renderSidebar();
+  renderMain(szmMap[name]);
+}
 
-// ── Main panel ────────────────────────────────────────────────────────────
-function renderMain(szm) {
-  const hubs   = szm.hubs;
-  const sorted = [...hubs].sort((a, b) => hubScore(b) - hubScore(a));
-  const first  = hubs[0]; // SZM-level metrics come from any row (all same)
+// ── Overview panel — all SZMs ranked ─────────────────────────────────────
+function renderOverview() {
+  const szms = Object.values(szmMap);
+  if (!szms.length) {
+    document.getElementById('main').innerHTML=`<div class="empty-state"><div class="empty-icon">📅</div><div class="empty-title">No data for selected date</div><div class="empty-sub">Try "Yesterday" or "All".</div></div>`;
+    return;
+  }
 
-  // SZM AOR metrics
-  const sClr = pct(first?.[S.CLEARANCE]);
-  const sEma = pct(first?.[S.EMA]);
-  const sEli = num(first?.[S.ELIGIBLE]);
-  const sPen = num(first?.[S.PENDENCY]);
-  const sDau = num(first?.[S.DAU]);
-  const sFod = num(first?.[S.FOD]);
-  const sAdd = num(first?.[S.ADD_DAU]);
-  const sC2  = num(first?.[S.C2_ZA]);
-  const sZa2 = num(first?.[S.ZA2]);
-  const sZa6 = num(first?.[S.ZA6]);
-  const sLcr = num(first?.[S.LCR]);
+  // Compute per-SZM metrics using SZM-level columns
+  const szmData = szms.map(s => {
+    const sClr = pct(szmMetric(s, S.CLEARANCE));
+    const sEma = pct(szmMetric(s, S.EMA));
+    const sEli = num(szmMetric(s, S.ELIGIBLE));
+    const sPen = num(szmMetric(s, S.PENDENCY));
+    const sZa6 = num(szmMetric(s, S.ZA6));
+    const sC2  = num(szmMetric(s, S.C2_ZA));
+    const sLcr = num(szmMetric(s, S.LCR));
+    const score= (100-(sClr??50))*0.5+Math.min((sZa6??0)*5,20)+Math.min((sC2??0)*5,15)+Math.min((sLcr??0)*3,10);
+    return { s, sClr, sEma, sEli, sPen, sZa6, sC2, sLcr, score };
+  }).sort((a,b)=>b.score-a.score); // worst first
 
-  const crit = sorted.filter(h => (pct(h[H.CLEARANCE]) ?? 100) < 50).length;
+  // Global KPIs (avg of all SZMs)
+  const vals = k => szmData.map(d=>d[k]).filter(v=>v!==null);
+  const avg  = k => { const v=vals(k); return v.length?v.reduce((a,b)=>a+b,0)/v.length:null; };
+  const tot  = k => vals(k).reduce((a,b)=>a+b,0);
+
+  const gClr = avg('sClr'), gEma=avg('sEma');
+  const gEli = tot('sEli'), gPen=tot('sPen'), gZa6=tot('sZa6'), gC2=tot('sC2'), gLcr=tot('sLcr');
+  const critSZMs = szmData.filter(d=>(d.sClr??100)<50).length;
 
   let html = `
   <div class="szm-hdr">
     <div>
-      <div class="szm-tag-lbl">// Zone Manager · AOR View</div>
-      <div class="szm-big-name">${szm.name}</div>
-      <div class="szm-email">${szm.mail || '—'}</div>
+      <div class="szm-tag-lbl">// Operations Overview</div>
+      <div class="szm-big-name">All Zones</div>
+      <div class="szm-email">${szms.length} SZMs · ${filteredRows.length} hub-rows</div>
     </div>
     <div class="szm-pills">
-      <span class="pill pill-o">${hubs.length} Hub${hubs.length!==1?'s':''}</span>
-      ${crit>0 ? `<span class="pill pill-d">⚠ ${crit} Critical</span>` : `<span class="pill pill-g">✓ All Clear</span>`}
+      <span class="pill pill-t">${szms.length} SZMs</span>
+      ${critSZMs>0?`<span class="pill pill-d">⚠ ${critSZMs} Critical</span>`:`<span class="pill pill-g">✓ All Clear</span>`}
     </div>
   </div>
 
-  <div class="sec">SZM AOR Metrics (Total)</div>
+  <div class="sec">Overall Summary</div>
   <div class="kpi-row">
-    <div class="kpi-tile ${tilePct(first?.[S.CLEARANCE])}">
+    <div class="kpi-tile ${tilePct(gClr)}">
+      <div class="kpi-lbl">Avg Clearance%</div>
+      <div class="kpi-val ${kvPct(gClr)}">${gClr!==null?gClr.toFixed(1)+'%':'—'}</div>
+      <div class="kpi-sub">across all SZMs</div>
+    </div>
+    <div class="kpi-tile ${tilePct(gEma)}">
+      <div class="kpi-lbl">Avg EMA%</div>
+      <div class="kpi-val ${kvPct(gEma)}">${gEma!==null?gEma.toFixed(1)+'%':'—'}</div>
+      <div class="kpi-sub">morning attempts</div>
+    </div>
+    <div class="kpi-tile to">
+      <div class="kpi-lbl">Total Eligible</div>
+      <div class="kpi-val vo">${gEli.toLocaleString('en-IN')}</div>
+      <div class="kpi-sub">all shipments</div>
+    </div>
+    <div class="kpi-tile ${tileNum(gPen,0,1000)}">
+      <div class="kpi-lbl">Total Pendency</div>
+      <div class="kpi-val ${kvNum(gPen,0,1000)}">${gPen.toLocaleString('en-IN')}</div>
+      <div class="kpi-sub">pending attempts</div>
+    </div>
+    <div class="kpi-tile ${tileNum(gZa6,0,5)}">
+      <div class="kpi-lbl">Total ZA 6+</div>
+      <div class="kpi-val ${kvNum(gZa6,0,5)}">${gZa6.toLocaleString('en-IN')}</div>
+      <div class="kpi-sub">critical aged</div>
+    </div>
+    <div class="kpi-tile ${tileNum(gC2,0,5)}">
+      <div class="kpi-lbl">Total C2 ZA 1+</div>
+      <div class="kpi-val ${kvNum(gC2,0,5)}">${gC2.toLocaleString('en-IN')}</div>
+      <div class="kpi-sub">priority breach</div>
+    </div>
+    <div class="kpi-tile ${tileNum(gLcr,0,5)}">
+      <div class="kpi-lbl">Total LCR Riders</div>
+      <div class="kpi-val ${kvNum(gLcr,0,5)}">${gLcr.toLocaleString('en-IN')}</div>
+      <div class="kpi-sub">&lt;30% conversion</div>
+    </div>
+  </div>
+
+  <div class="sec">SZM Ranking — Worst to Best</div>
+  <div class="ov-table-wrap">
+    <table class="ov-table">
+      <thead><tr>
+        <th>#</th><th>SZM</th><th>Clearance%</th><th>EMA%</th>
+        <th>Eligible</th><th>Pendency</th><th>ZA 6+</th><th>C2 ZA 1+</th><th>LCR</th><th>Hubs</th>
+      </tr></thead>
+      <tbody>`;
+
+  szmData.forEach((d,idx) => {
+    const { s, sClr, sEma, sEli, sPen, sZa6, sC2, sLcr } = d;
+    const rkCls = idx===0?'rk-d':idx<=2?'rk-w':'rk-g';
+    const badH  = s.hubs.filter(h=>(pct(h[H.CLEARANCE])??100)<50).length;
+    const bwClr = sClr!==null?Math.min(sClr,100):0;
+    const barCol= sClr===null?'#ddd':sClr>=75?C_TEAL:sClr>=50?'#C8D400':C_RED;
+    html += `<tr onclick="selectSZM('${s.name.replace(/'/g,"\\'")}')">
+      <td><span class="ov-rank ${rkCls}">#${idx+1}</span></td>
+      <td><strong>${s.name}</strong><br><span style="font-size:10px;color:var(--muted2);font-family:DM Mono,monospace">${s.mail}</span></td>
+      <td><span class="bar-bg"><span class="bar-fill" style="width:${bwClr}%;background:${barCol}"></span></span><span class="badge ${badgeCls(sClr,75,50)}">${sClr!==null?sClr.toFixed(1)+'%':'—'}</span></td>
+      <td><span class="badge ${badgeCls(sEma,75,50)}">${sEma!==null?sEma.toFixed(1)+'%':'—'}</span></td>
+      <td>${sEli!==null?sEli.toLocaleString('en-IN'):'—'}</td>
+      <td><span class="badge ${sLcr===null?'bn':sPen<=0?'bg':sPen<=500?'bw':'bd'}">${sPen!==null?sPen.toLocaleString('en-IN'):'—'}</span></td>
+      <td><span class="badge ${sZa6===null?'bn':sZa6===0?'bg':sZa6<=2?'bw':'bd'}">${sZa6!==null?sZa6.toLocaleString('en-IN'):'—'}</span></td>
+      <td><span class="badge ${sC2===null?'bn':sC2===0?'bg':sC2<=2?'bw':'bd'}">${sC2!==null?sC2.toLocaleString('en-IN'):'—'}</span></td>
+      <td><span class="badge ${sLcr===null?'bn':sLcr===0?'bg':sLcr<=3?'bw':'bd'}">${sLcr!==null?sLcr.toLocaleString('en-IN'):'—'}</span></td>
+      <td>${s.hubs.length}${badH>0?` <span style="color:${C_RED};font-size:10px">(${badH}⚠)</span>`:''}</td>
+    </tr>`;
+  });
+
+  html+=`</tbody></table></div>`;
+  document.getElementById('main').innerHTML=html;
+}
+
+// ── SZM Detail panel ───────────────────────────────────────────────────────
+function renderMain(szm) {
+  const hubs   = szm.hubs;
+  const sorted = [...hubs].sort((a,b)=>hubScore(b)-hubScore(a));
+
+  const sClrRaw = szmMetric(szm, S.CLEARANCE);
+  const sEmaRaw = szmMetric(szm, S.EMA);
+  const sClr=pct(sClrRaw), sEma=pct(sEmaRaw);
+  const sEli=num(szmMetric(szm,S.ELIGIBLE)), sPen=num(szmMetric(szm,S.PENDENCY));
+  const sDau=num(szmMetric(szm,S.DAU)),      sFod=num(szmMetric(szm,S.FOD));
+  const sAdd=num(szmMetric(szm,S.ADD_DAU)),  sC2=num(szmMetric(szm,S.C2_ZA));
+  const sZa2=num(szmMetric(szm,S.ZA2)),      sZa6=num(szmMetric(szm,S.ZA6));
+  const sLcr=num(szmMetric(szm,S.LCR));
+
+  const crit = sorted.filter(h=>(pct(h[H.CLEARANCE])??100)<50).length;
+
+  let html=`
+  <div class="szm-hdr">
+    <div>
+      <div class="szm-tag-lbl">// Zone Manager · AOR View</div>
+      <div class="szm-big-name">${szm.name}</div>
+      <div class="szm-email">${szm.mail||'—'}</div>
+    </div>
+    <div class="szm-pills">
+      <span class="pill pill-t">${hubs.length} Hub${hubs.length!==1?'s':''}</span>
+      ${crit>0?`<span class="pill pill-d">⚠ ${crit} Critical</span>`:`<span class="pill pill-g">✓ All Clear</span>`}
+    </div>
+  </div>
+
+  <div class="sec">SZM AOR Metrics</div>
+  <div class="kpi-row">
+    <div class="kpi-tile ${tilePct(sClrRaw)}">
       <div class="kpi-lbl">Clearance%</div>
-      <div class="kpi-val ${kvPct(first?.[S.CLEARANCE])}">${fmtPct(first?.[S.CLEARANCE])}</div>
+      <div class="kpi-val ${kvPct(sClrRaw)}">${fmtPct(sClrRaw)}</div>
       <div class="kpi-sub">AOR clearance</div>
     </div>
-    <div class="kpi-tile ${tilePct(first?.[S.EMA])}">
+    <div class="kpi-tile ${tilePct(sEmaRaw)}">
       <div class="kpi-lbl">EMA%</div>
-      <div class="kpi-val ${kvPct(first?.[S.EMA])}">${fmtPct(first?.[S.EMA])}</div>
+      <div class="kpi-val ${kvPct(sEmaRaw)}">${fmtPct(sEmaRaw)}</div>
       <div class="kpi-sub">morning attempts</div>
     </div>
     <div class="kpi-tile to">
       <div class="kpi-lbl">Eligible</div>
-      <div class="kpi-val vo">${fmtNum(first?.[S.ELIGIBLE])}</div>
+      <div class="kpi-val vo">${fmtNum(sEli)}</div>
       <div class="kpi-sub">total shipments</div>
     </div>
-    <div class="kpi-tile ${tileNum(first?.[S.PENDENCY],0,500)}">
+    <div class="kpi-tile ${tileNum(sPen,0,500)}">
       <div class="kpi-lbl">Pendency</div>
-      <div class="kpi-val ${kvNum(first?.[S.PENDENCY],0,500)}">${fmtNum(first?.[S.PENDENCY])}</div>
+      <div class="kpi-val ${kvNum(sPen,0,500)}">${fmtNum(sPen)}</div>
       <div class="kpi-sub">pending attempts</div>
     </div>
     <div class="kpi-tile to">
       <div class="kpi-lbl">DAU</div>
-      <div class="kpi-val vo">${fmtNum(first?.[S.DAU])}</div>
+      <div class="kpi-val vo">${fmtNum(sDau)}</div>
       <div class="kpi-sub">active riders</div>
     </div>
     <div class="kpi-tile to">
       <div class="kpi-lbl">FOD</div>
-      <div class="kpi-val vo">${fmtNum(first?.[S.FOD])}</div>
+      <div class="kpi-val vo">${fmtNum(sFod)}</div>
       <div class="kpi-sub">new riders</div>
     </div>
-    <div class="kpi-tile ${tileNum(first?.[S.ADD_DAU],0,5)}">
+    <div class="kpi-tile ${tileNum(sAdd,0,5)}">
       <div class="kpi-lbl">Addl. DAU</div>
-      <div class="kpi-val ${kvNum(first?.[S.ADD_DAU],0,5)}">${fmtNum(first?.[S.ADD_DAU])}</div>
+      <div class="kpi-val ${kvNum(sAdd,0,5)}">${fmtNum(sAdd)}</div>
       <div class="kpi-sub">extra needed</div>
     </div>
-    <div class="kpi-tile ${tileNum(first?.[S.C2_ZA],0,2)}">
+    <div class="kpi-tile ${tileNum(sC2,0,2)}">
       <div class="kpi-lbl">C2 ZA 1+</div>
-      <div class="kpi-val ${kvNum(first?.[S.C2_ZA],0,2)}">${fmtNum(first?.[S.C2_ZA])}</div>
+      <div class="kpi-val ${kvNum(sC2,0,2)}">${fmtNum(sC2)}</div>
       <div class="kpi-sub">priority aged</div>
     </div>
-    <div class="kpi-tile ${tileNum(first?.[S.ZA2],0,5)}">
+    <div class="kpi-tile ${tileNum(sZa2,0,5)}">
       <div class="kpi-lbl">ZA 2+</div>
-      <div class="kpi-val ${kvNum(first?.[S.ZA2],0,5)}">${fmtNum(first?.[S.ZA2])}</div>
+      <div class="kpi-val ${kvNum(sZa2,0,5)}">${fmtNum(sZa2)}</div>
       <div class="kpi-sub">zero attempt 2+</div>
     </div>
-    <div class="kpi-tile ${tileNum(first?.[S.ZA6],0,2)}">
+    <div class="kpi-tile ${tileNum(sZa6,0,2)}">
       <div class="kpi-lbl">ZA 6+</div>
-      <div class="kpi-val ${kvNum(first?.[S.ZA6],0,2)}">${fmtNum(first?.[S.ZA6])}</div>
+      <div class="kpi-val ${kvNum(sZa6,0,2)}">${fmtNum(sZa6)}</div>
       <div class="kpi-sub">critical aged 6+</div>
     </div>
-    <div class="kpi-tile ${tileNum(first?.[S.LCR],0,3)}">
+    <div class="kpi-tile ${tileNum(sLcr,0,3)}">
       <div class="kpi-lbl">LCR Riders</div>
-      <div class="kpi-val ${kvNum(first?.[S.LCR],0,3)}">${fmtNum(first?.[S.LCR])}</div>
+      <div class="kpi-val ${kvNum(sLcr,0,3)}">${fmtNum(sLcr)}</div>
       <div class="kpi-sub">&lt;30% conversion</div>
     </div>
   </div>
@@ -421,137 +779,106 @@ function renderMain(szm) {
   <div class="sec">Hub Performance — Worst → Best (${sorted.length} hubs)</div>
   <div class="hub-grid">`;
 
-  sorted.forEach((hub, idx) => {
-    const hubName = hub[H.HUB] || hub['hub'] || '—';
-    const hClr = pct(hub[H.CLEARANCE]);
-    const hEma = pct(hub[H.EMA]);
-    const hZa6 = num(hub[H.ZA6]);
-    const hC2  = num(hub[H.C2_ZA]);
-    const hZa2 = num(hub[H.ZA2]);
-    const hLcr = num(hub[H.LCR]);
-    const hPen = num(hub[H.PENDENCY]);
-    const hAdd = num(hub[H.ADD_DAU]);
-    const hEli = num(hub[H.ELIGIBLE]);
-    const hDau = num(hub[H.DAU]);
-    const hFod = num(hub[H.FOD]);
+  sorted.forEach((hub,idx)=>{
+    const hubName=hub[H.HUB]||'—';
+    const hClr=pct(hub[H.CLEARANCE]), hEma=pct(hub[H.EMA]);
+    const hZa6=num(hub[H.ZA6]),       hC2=num(hub[H.C2_ZA]);
+    const hZa2=num(hub[H.ZA2]),       hLcr=num(hub[H.LCR]);
+    const hPen=num(hub[H.PENDENCY]),  hAdd=num(hub[H.ADD_DAU]);
+    const hEli=num(hub[H.ELIGIBLE]),  hDau=num(hub[H.DAU]);
+    const hFod=num(hub[H.FOD]);
 
-    const rkCls   = idx===0?'rk-d':idx<=2?'rk-w':'rk-g';
-    const cardCls = idx===0?'hc-red':idx===1?'hc-red2':idx<=3?'hc-warn':'';
-    const barCol  = hClr===null?'#333':hClr>=75?'#22C55E':hClr>=50?'#F59E0B':'#EF4444';
-    const nameCol = idx===0?'#EF4444':idx<=2?'#F59E0B':'#F0F0F0';
+    const rkCls  = idx===0?'rk-d':idx<=2?'rk-w':'rk-g';
+    const cardCls= idx===0?'hc-red':idx===1?'hc-red2':idx<=3?'hc-warn':'';
+    const barCol = hClr===null?'#ddd':hClr>=75?C_TEAL:hClr>=50?'#C8D400':C_RED;
+    const nameCol= idx===0?C_RED:idx<=2?'#6B7000':C_TEAL;
 
-    // RCA auto-insights
-    const issues = [];
-    if (hClr!==null&&hClr<50)  issues.push({ cls:'bad',  txt:`Clearance <strong>${hClr.toFixed(1)}%</strong> — only ${hClr.toFixed(0)}% attempted of eligible` });
-    if (hZa6!==null&&hZa6>0)   issues.push({ cls:'bad',  txt:`<strong>${hZa6}</strong> shipment${hZa6>1?'s':''} aged 6+ days, zero attempts — escalate now` });
-    if (hC2!==null&&hC2>0)     issues.push({ cls:'bad',  txt:`<strong>${hC2}</strong> C2 priority shipment${hC2>1?'s':''} undelivered 1+ day — SLA breach risk` });
-    if (hLcr!==null&&hLcr>0)   issues.push({ cls:'warn', txt:`<strong>${hLcr}</strong> Low Conversion Rider${hLcr>1?'s':''} — review & coach` });
-    if (hEma!==null&&hEma<50)  issues.push({ cls:'warn', txt:`EMA <strong>${hEma.toFixed(1)}%</strong> — poor 9AM dispatch, check morning readiness` });
-    if (hZa2!==null&&hZa2>0)   issues.push({ cls:'warn', txt:`<strong>${hZa2}</strong> shipment${hZa2>1?'s':''} aged 2+ days, zero attempts` });
-    if (hAdd!==null&&hAdd>0)   issues.push({ cls:'warn', txt:`<strong>${hAdd}</strong> additional rider${hAdd>1?'s':''} required to clear backlog` });
-    if (hPen!==null&&hPen>100) issues.push({ cls:'warn', txt:`<strong>${hPen}</strong> pending — verify rider capacity vs eligible` });
+    const issues=[];
+    if(hClr!==null&&hClr<50)  issues.push({cls:'bad', txt:`Clearance <strong>${hClr.toFixed(1)}%</strong> — only ${hClr.toFixed(0)}% attempted of eligible`});
+    if(hZa6!==null&&hZa6>0)   issues.push({cls:'bad', txt:`<strong>${hZa6}</strong> shipment${hZa6>1?'s':''} aged 6+ days, zero attempts — escalate now`});
+    if(hC2!==null&&hC2>0)     issues.push({cls:'bad', txt:`<strong>${hC2}</strong> C2 priority shipment${hC2>1?'s':''} undelivered 1+ day — SLA breach risk`});
+    if(hLcr!==null&&hLcr>0)   issues.push({cls:'warn',txt:`<strong>${hLcr}</strong> Low Conversion Rider${hLcr>1?'s':''} — review & coach`});
+    if(hEma!==null&&hEma<50)  issues.push({cls:'warn',txt:`EMA <strong>${hEma.toFixed(1)}%</strong> — poor 9AM dispatch, check morning readiness`});
+    if(hZa2!==null&&hZa2>0)   issues.push({cls:'warn',txt:`<strong>${hZa2}</strong> shipment${hZa2>1?'s':''} aged 2+ days, zero attempts`});
+    if(hAdd!==null&&hAdd>0)   issues.push({cls:'warn',txt:`<strong>${hAdd}</strong> additional rider${hAdd>1?'s':''} required to clear backlog`});
+    if(hPen!==null&&hPen>100) issues.push({cls:'warn',txt:`<strong>${hPen}</strong> pending — verify rider capacity vs eligible`});
 
-    const id = `hub-${idx}`;
+    const id=`hub-${idx}`;
 
-    // Hub-level metric cells
-    const HUB_METRICS = [
-      { label:'Clearance%', val: hClr, suffix:'%', cls: hClr===null?'':hClr>=75?'good':hClr>=50?'ok':'bad', bar: hClr, barMax: 100 },
-      { label:'EMA%',       val: hEma, suffix:'%', cls: hEma===null?'':hEma>=75?'good':hEma>=50?'ok':'bad', bar: hEma, barMax: 100 },
-      { label:'Eligible',   val: hEli, suffix:'',  cls: '' },
-      { label:'Pendency',   val: hPen, suffix:'',  cls: hPen===null?'':hPen===0?'good':hPen<=50?'ok':'bad' },
-      { label:'DAU',        val: hDau, suffix:'',  cls: '' },
-      { label:'FOD',        val: hFod, suffix:'',  cls: '' },
-      { label:'Addl. DAU',  val: hAdd, suffix:'',  cls: hAdd===null?'':hAdd===0?'good':hAdd<=5?'ok':'bad' },
-      { label:'C2 ZA 1+',  val: hC2,  suffix:'',  cls: hC2===null?'':hC2===0?'good':hC2<=2?'ok':'bad' },
-      { label:'ZA 2+',     val: hZa2, suffix:'',  cls: hZa2===null?'':hZa2===0?'good':hZa2<=5?'ok':'bad' },
-      { label:'ZA 6+',     val: hZa6, suffix:'',  cls: hZa6===null?'':hZa6===0?'good':hZa6<=2?'ok':'bad' },
-      { label:'LCR Riders',val: hLcr, suffix:'',  cls: hLcr===null?'':hLcr===0?'good':hLcr<=3?'ok':'bad' },
+    const HUB_METRICS=[
+      {label:'Clearance%',val:hClr,suf:'%',cls:hClr===null?'':hClr>=75?'good':hClr>=50?'ok':'bad',bar:hClr},
+      {label:'EMA%',      val:hEma,suf:'%',cls:hEma===null?'':hEma>=75?'good':hEma>=50?'ok':'bad',bar:hEma},
+      {label:'Eligible',  val:hEli,suf:'', cls:''},
+      {label:'Pendency',  val:hPen,suf:'', cls:hPen===null?'':hPen===0?'good':hPen<=50?'ok':'bad'},
+      {label:'DAU',       val:hDau,suf:'', cls:''},
+      {label:'FOD',       val:hFod,suf:'', cls:''},
+      {label:'Addl. DAU', val:hAdd,suf:'', cls:hAdd===null?'':hAdd===0?'good':hAdd<=5?'ok':'bad'},
+      {label:'C2 ZA 1+',  val:hC2, suf:'', cls:hC2===null?'':hC2===0?'good':hC2<=2?'ok':'bad'},
+      {label:'ZA 2+',     val:hZa2,suf:'', cls:hZa2===null?'':hZa2===0?'good':hZa2<=5?'ok':'bad'},
+      {label:'ZA 6+',     val:hZa6,suf:'', cls:hZa6===null?'':hZa6===0?'good':hZa6<=2?'ok':'bad'},
+      {label:'LCR Riders',val:hLcr,suf:'', cls:hLcr===null?'':hLcr===0?'good':hLcr<=3?'ok':'bad'},
     ];
 
-    const mcHtml = HUB_METRICS.map(m => {
-      const disp = m.val===null ? '—' : m.suffix==='%' ? m.val.toFixed(1)+'%' : m.val.toLocaleString('en-IN');
-      const bc   = m.cls==='good'?'#22C55E':m.cls==='ok'?'#F59E0B':m.cls==='bad'?'#EF4444':'#555';
-      const bw   = m.bar!==null ? Math.min(Math.max(m.bar,0), m.barMax||100) : null;
-      return `<div class="mc ${m.cls}">
-        <div class="mc-l">${m.label}</div>
-        <div class="mc-v">${disp}</div>
-        ${bw!==null?`<div class="mc-bar"><div class="mc-bar-fill" style="width:${bw}%;background:${bc}"></div></div>`:''}
-      </div>`;
+    const mcHtml=HUB_METRICS.map(m=>{
+      const disp=m.val===null?'—':m.suf==='%'?m.val.toFixed(1)+'%':m.val.toLocaleString('en-IN');
+      const bc=m.cls==='good'?C_TEAL:m.cls==='ok'?'#6B7000':m.cls==='bad'?C_RED:'#ddd';
+      const bw=m.bar!==null?Math.min(Math.max(m.bar,0),100):null;
+      return `<div class="mc ${m.cls}"><div class="mc-l">${m.label}</div><div class="mc-v">${disp}</div>${bw!==null?`<div class="mc-bar"><div class="mc-bar-fill" style="width:${bw}%;background:${bc}"></div></div>`:''}</div>`;
     }).join('');
 
-    const rcaHtml = issues.length ? `
-      <div class="rca-box">
-        <div class="rca-title">⚠ RCA Insights</div>
-        ${issues.map(i=>`<div style="color:${i.cls==='bad'?'#EF4444':'#F59E0B'};margin-top:2px">• ${i.txt}</div>`).join('')}
-      </div>` : '';
+    const rcaHtml=issues.length?`<div class="rca-box"><div class="rca-title">⚠ RCA Insights</div>${issues.map(i=>`<div style="color:${i.cls==='bad'?C_RED:'#6B7000'};margin-top:2px">• ${i.txt}</div>`).join('')}</div>`:'';
 
-    html += `
+    html+=`
     <div class="hub-card ${cardCls}">
       <div class="hub-head" onclick="toggleHub('${id}')">
         <div class="hub-rank ${rkCls}">#${idx+1}</div>
         <div class="hub-name" style="color:${nameCol}">${hubName}</div>
-        ${issues.filter(i=>i.cls==='bad').length ? `<span class="rca-flag">⚠ RCA</span>` : ''}
+        ${issues.filter(i=>i.cls==='bad').length?`<span class="rca-flag">⚠ RCA</span>`:''}
         <div class="hub-bar-wrap"><div class="hub-bar-fill" style="width:${hClr??0}%;background:${barCol}"></div></div>
         <div class="hub-pct" style="color:${barCol}">${hClr!==null?hClr.toFixed(1)+'%':'—'}</div>
         <div class="hub-arr${idx===0?' open':''}" id="arr-${id}">▼</div>
       </div>
       <div class="hub-detail${idx===0?' open':''}" id="${id}">
-        <div class="mg">${mcHtml}</div>
-        ${rcaHtml}
+        <div class="mg">${mcHtml}</div>${rcaHtml}
       </div>
     </div>`;
   });
 
-  html += `</div>`;
-  document.getElementById('main').innerHTML = html;
+  html+=`</div>`;
+  document.getElementById('main').innerHTML=html;
 }
 
-function toggleHub(id) {
+function toggleHub(id){
   document.getElementById(id)?.classList.toggle('open');
   document.getElementById('arr-'+id)?.classList.toggle('open');
 }
 
-// ── Load ──────────────────────────────────────────────────────────────────
+// ── Load ───────────────────────────────────────────────────────────────────
 async function loadData() {
+  initDatePicker();
   document.getElementById('ndate').textContent = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
   try {
-    const res  = await fetch(API + '?t=' + Date.now());
-    const text = await res.text();
-    console.log('API (first 400):', text.slice(0, 400));
-
+    const res=await fetch(API+'?t='+Date.now());
+    const text=await res.text();
+    console.log('API sample:', text.slice(0,400));
     let json;
-    try { json = JSON.parse(text); }
-    catch(e) { throw new Error('Not JSON: ' + text.slice(0, 200)); }
-
-    if      (Array.isArray(json))                         allRows = json;
-    else if (json.data && Array.isArray(json.data))       allRows = json.data;
-    else if (json.values && Array.isArray(json.values))   {
-      const [hdrs, ...rows] = json.values;
-      allRows = rows.map(r => Object.fromEntries(hdrs.map((h,i)=>[h,r[i]])));
-    }
-    else throw new Error('Unknown shape. Keys: ' + Object.keys(json).join(', '));
-
-    if (!allRows.length) throw new Error('0 rows. Check sheet name "Base" in Apps Script.');
+    try { json=JSON.parse(text); } catch(e){ throw new Error('Not JSON: '+text.slice(0,200)); }
+    if      (Array.isArray(json))                       allRows=json;
+    else if (json.data&&Array.isArray(json.data))       allRows=json.data;
+    else if (json.values&&Array.isArray(json.values))   { const [h,...r]=json.values; allRows=r.map(row=>Object.fromEntries(h.map((k,i)=>[k,row[i]]))); }
+    else throw new Error('Unknown shape. Keys: '+Object.keys(json).join(', '));
+    if (!allRows.length) throw new Error('0 rows returned.');
     console.log('Columns:', Object.keys(allRows[0]));
-
-    szmMap = buildSZMMap(allRows);
-    const szmCount = Object.keys(szmMap).length;
-
-    document.getElementById('ldot').className = 'ldot on';
-    document.getElementById('stxt').textContent = `Live · ${allRows.length} rows · ${szmCount} SZMs`;
-    renderSidebar();
-
+    resolveColumns(Object.keys(allRows[0]));
+    document.getElementById('ldot').className='ldot on';
+    document.getElementById('stxt').textContent=`Live · ${allRows.length} total rows`;
+    applyDateFilter(); // sets filteredRows, builds szmMap, renders overview
   } catch(e) {
     console.error(e);
-    document.getElementById('ldot').className = 'ldot err';
-    document.getElementById('stxt').textContent = 'API Error';
-    document.getElementById('szm-list').innerHTML = `<div style="padding:14px;color:#EF4444;font-size:11px;font-family:monospace;line-height:1.8;word-break:break-all">⚠ ${e.message}</div>`;
-    document.getElementById('main').innerHTML = `
-      <div style="padding:28px;background:#1a0808;border:1px solid #3a1010;border-radius:10px;font-size:12px;font-family:monospace;color:#EF4444;line-height:2">
-        <strong>API Error</strong><br><br>
-        Test URL: <a href="${API}" target="_blank" style="color:#FF8C33">${API}</a><br><br>
-        Error: <span style="color:#999">${e.message}</span>
-      </div>`;
+    document.getElementById('ldot').className='ldot err';
+    document.getElementById('stxt').textContent='API Error';
+    document.getElementById('szm-list').innerHTML=`<div style="padding:14px;color:${C_RED};font-size:11px;font-family:monospace;line-height:1.8;word-break:break-all">⚠ ${e.message}</div>`;
+    document.getElementById('main').innerHTML=`<div style="padding:28px;background:#fff5f5;border:1px solid #fcd0d0;border-radius:10px;font-size:12px;font-family:monospace;color:${C_RED};line-height:2"><strong>API Error</strong><br><br>Test URL: <a href="${API}" target="_blank" style="color:var(--teal)">${API}</a><br><br>Error: <span style="color:var(--muted)">${e.message}</span></div>`;
   }
 }
 
